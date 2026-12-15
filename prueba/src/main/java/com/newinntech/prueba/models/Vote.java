@@ -22,11 +22,14 @@ public class Vote {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    // EAGER: carga el votante JUNTO con el voto. Con LAZY y
+    // open-in-view=false ocurría "Could not initialize proxy - no session"
+    // al construir la respuesta (GET /votes).
+    @ManyToOne(fetch = FetchType.EAGER, optional = false)
     @JoinColumn(name = "voter_id", nullable = false, unique = true)
     private Voter voter;
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @ManyToOne(fetch = FetchType.EAGER, optional = false)
     @JoinColumn(name = "candidate_id", nullable = false)
     private Candidate candidate;
 

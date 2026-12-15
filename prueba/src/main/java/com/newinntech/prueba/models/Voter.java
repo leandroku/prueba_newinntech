@@ -1,5 +1,7 @@
 package com.newinntech.prueba.models;
 
+import org.hibernate.annotations.CreationTimestamp;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -24,7 +26,8 @@ public class Voter {
     @Column(name = "has_voted", nullable = false)
     private boolean hasVoted = false;
 
-    @Column(name = "created_at", updatable = false)
+    @CreationTimestamp  
+    @Column(name = "created_at", nullable = false, updatable = false)
     private java.time.LocalDateTime createdAt;
 
     public Voter() {

@@ -88,7 +88,7 @@ INSERT INTO voters (name, email, has_voted) VALUES
     ('Pedro López',   'pedro@email.com',   0);
 ```
 ### Paso 2 — descargar archivo .env y configurar
-descargamos el archivo .env su ministrado en el correo y lo pegamos al nivel del README.md y editamos las credenciales 
+descargamos el archivo .env suministrado en el correo y lo pegamos al nivel del README.md y editamos las credenciales 
 
 ### Paso 3 — Arrancar
 
